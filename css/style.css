@@ -1,0 +1,538 @@
+/* =================================================================
+   RESTAURANT MOSELBLICK  —  style.css
+   -----------------------------------------------------------------
+   Aufbau:
+   1) BRANDING-VARIABLEN  → hier umbranden (Farben, Fonts, Maße)
+   2) Reset & Basis
+   3) Hilfsklassen (Buttons, Reveals, Section-Köpfe)
+   4) Sektionen (Nav, Hero, Story, Menu, Galerie, Visit, Reservierung, Footer)
+   5) Responsive (Media Queries)
+   ================================================================= */
+
+/* =================================================================
+   1) BRANDING — ALLES PRO KUNDE HIER ANPASSBAR (5-Minuten-Rebrand)
+   ================================================================= */
+:root {
+  /* ---- FARBEN ---------------------------------------------------
+     Eine Akzentfarbe (Messing/Gold) + Basis (Bordeaux) + Neutraltöne. */
+  --color-bg:        #f4ece0;   /* Creme/Pergament – Haupt-Hintergrund   */
+  --color-bg-soft:   #efe4d4;   /* etwas dunkleres Creme für Abschnitte  */
+  --color-base:      #4a1426;   /* tiefes Bordeaux/Aubergine – Basis     */
+  --color-base-deep: #340d1b;   /* noch dunkler – Footer, Overlays       */
+  --color-accent:    #c9a24b;   /* Messing/Gold – Akzent                 */
+  --color-accent-dk: #a8842f;   /* dunkleres Gold für Hover              */
+  --color-text:      #2b1d22;   /* Fließtext auf hellem Grund            */
+  --color-text-soft: #6a5a5e;   /* gedämpfter Text                       */
+  --color-on-dark:   #f4ece0;   /* Text auf dunklem Grund                */
+  --color-line:      #d8c8b4;   /* feine Linien / Rahmen                 */
+
+  /* ---- FONTS ----------------------------------------------------
+     Display = charaktervolle Serif, Body = klare Grotesk. */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:    "Schibsted Grotesk", system-ui, sans-serif;
+
+  /* ---- MASSE & RHYTHMUS ----------------------------------------- */
+  --maxw: 1200px;             /* maximale Inhaltsbreite */
+  --pad-x: clamp(1.25rem, 5vw, 4rem);   /* seitlicher Abstand, responsiv */
+  --section-y: clamp(4.5rem, 10vw, 9rem); /* vertikaler Abstand pro Section */
+  --radius: 4px;              /* Eckenradius (dezent, edel)     */
+  --radius-lg: 8px;
+
+  /* ---- ANIMATION ------------------------------------------------ */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);  /* sanftes Ausschwingen */
+}
+
+/* =================================================================
+   2) RESET & BASIS
+   ================================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;       /* Smooth-Scroll für Anker-Links */
+  scroll-padding-top: 90px;      /* damit sticky Nav nichts verdeckt */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  font-size: 1.05rem;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, iframe { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+/* Feine Grain-/Noise-Textur über der ganzen Seite ---------------- */
+.grain {
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none; opacity: 0.05;
+  /* SVG-Rauschen als Daten-URI: kein extra Request, sehr leicht */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Skip-Link (Accessibility) — nur sichtbar bei Tastatur-Fokus ----- */
+.skip-link {
+  position: absolute; left: 1rem; top: -3rem; z-index: 10000;
+  background: var(--color-base); color: var(--color-on-dark);
+  padding: 0.6rem 1rem; border-radius: var(--radius);
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: 1rem; }
+
+/* Sichtbarer Fokus-Ring für Tastatur-Navigation ------------------ */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* =================================================================
+   3) HILFSKLASSEN
+   ================================================================= */
+.section { padding: var(--section-y) var(--pad-x); }
+
+/* zentrierte Inhaltsbreite via margin auto auf inneren Grids */
+.section__head { max-width: 640px; margin: 0 auto clamp(2.5rem, 5vw, 4rem); text-align: center; }
+
+.eyebrow {
+  font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--color-accent-dk); font-weight: 600; margin-bottom: 1rem;
+}
+
+h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.section__lead { color: var(--color-text-soft); margin-top: 1rem; font-size: 1.1rem; }
+
+/* ---- Buttons --------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.95rem 1.9rem;
+  font-family: var(--font-body); font-weight: 500; font-size: 0.98rem;
+  letter-spacing: 0.01em; cursor: pointer; border: 1px solid transparent;
+  border-radius: var(--radius); transition: all 0.35s var(--ease);
+}
+.btn--primary {
+  background: var(--color-accent); color: var(--color-base-deep);
+}
+.btn--primary:hover {
+  background: var(--color-accent-dk); transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px rgba(168, 132, 47, 0.7);
+}
+.btn--ghost {
+  background: transparent; color: var(--color-on-dark);
+  border-color: rgba(244, 236, 224, 0.45);
+}
+.btn--ghost:hover {
+  background: rgba(244, 236, 224, 0.1); border-color: var(--color-on-dark);
+  transform: translateY(-2px);
+}
+.btn--full { width: 100%; margin-top: 0.5rem; }
+
+/* ---- Scroll-Reveal --------------------------------------------
+   Startzustand: leicht nach unten versetzt + transparent.
+   .is-visible (via IntersectionObserver in main.js) blendet ein.
+   --d = individuelle Verzögerung für gestaffelte Effekte.        */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--d, 0s);
+  will-change: opacity, transform;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* =================================================================
+   4) NAVIGATION
+   ================================================================= */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease),
+              padding 0.4s var(--ease);
+  padding: 1.4rem 0;
+}
+/* .is-scrolled wird per JS gesetzt, sobald gescrollt wird */
+.nav.is-scrolled {
+  background: rgba(244, 236, 224, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--color-line);
+  padding: 0.85rem 0;
+}
+.nav__inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad-x);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav__logo {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+  color: var(--color-on-dark); letter-spacing: 0.01em;
+  transition: color 0.4s var(--ease);
+}
+.nav.is-scrolled .nav__logo { color: var(--color-base); }
+
+.nav__links { display: flex; align-items: center; gap: 2rem; }
+.nav__links a {
+  font-size: 0.95rem; color: var(--color-on-dark); position: relative;
+  transition: color 0.3s var(--ease);
+}
+.nav.is-scrolled .nav__links a { color: var(--color-text); }
+/* feine Unterstreichung beim Hover */
+.nav__links a:not(.nav__cta)::after {
+  content: ""; position: absolute; left: 0; bottom: -4px;
+  width: 100%; height: 1px; background: var(--color-accent);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease);
+}
+.nav__links a:not(.nav__cta):hover::after { transform: scaleX(1); }
+
+.nav__cta {
+  border: 1px solid var(--color-accent); color: var(--color-accent) !important;
+  padding: 0.55rem 1.3rem; border-radius: var(--radius);
+  transition: all 0.3s var(--ease);
+}
+.nav__cta:hover { background: var(--color-accent); color: var(--color-base-deep) !important; }
+
+/* Hamburger (mobil) — Standard versteckt */
+.nav__toggle {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 6px;
+}
+.nav__toggle span {
+  width: 26px; height: 2px; background: var(--color-on-dark);
+  transition: all 0.35s var(--ease);
+}
+.nav.is-scrolled .nav__toggle span { background: var(--color-base); }
+/* in „offen“-Zustand → X */
+.nav__toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle.is-open span:nth-child(2) { opacity: 0; }
+.nav__toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobiles Overlay-Menü */
+.nav__mobile {
+  position: fixed; inset: 0; top: 0; z-index: 999;
+  background: var(--color-base); color: var(--color-on-dark);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2rem; opacity: 0; pointer-events: none;
+  transform: translateY(-10px); transition: all 0.4s var(--ease);
+}
+.nav__mobile.is-open { opacity: 1; pointer-events: auto; transform: none; }
+.nav__mobile a {
+  font-family: var(--font-display); font-size: 2rem; color: var(--color-on-dark);
+}
+.nav__mobile a:hover { color: var(--color-accent); }
+
+/* =================================================================
+   HERO
+   ================================================================= */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 var(--pad-x); overflow: hidden;
+}
+.hero__bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  /* dezenter Zoom beim Laden (Ken-Burns-Gefühl) */
+  animation: heroZoom 14s var(--ease) forwards;
+}
+@keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* Dunkler Verlauf, damit weiße Schrift lesbar bleibt */
+.hero__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    rgba(52, 13, 27, 0.55) 0%,
+    rgba(52, 13, 27, 0.35) 40%,
+    rgba(52, 13, 27, 0.78) 100%);
+}
+.hero__content {
+  position: relative; z-index: 2; max-width: var(--maxw); width: 100%;
+  margin: 0 auto; color: var(--color-on-dark);
+}
+.hero__eyebrow {
+  font-size: 0.82rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--color-accent); margin-bottom: 1.5rem; font-weight: 600;
+}
+.hero__title {
+  font-size: clamp(3.2rem, 11vw, 9rem); line-height: 0.95;
+  font-weight: 500; margin-bottom: 1.5rem;
+}
+.hero__title span { display: block; }
+.hero__title-accent { font-style: italic; color: var(--color-accent); }
+.hero__tagline {
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem); max-width: 30ch;
+  color: rgba(244, 236, 224, 0.92); margin-bottom: 2.5rem;
+}
+.hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+/* Scroll-Hinweis unten */
+.hero__scroll {
+  position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+  color: rgba(244, 236, 224, 0.8); font-size: 0.75rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+}
+.hero__scroll-line {
+  width: 1px; height: 46px; background: rgba(244, 236, 224, 0.5); position: relative; overflow: hidden;
+}
+.hero__scroll-line::after {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 50%;
+  background: var(--color-accent); animation: scrollLine 2s var(--ease) infinite;
+}
+@keyframes scrollLine { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+
+/* =================================================================
+   STORY / ÜBER UNS
+   ================================================================= */
+.story { background: var(--color-bg); }
+.story__grid {
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+.story__media { position: relative; }
+.story__media img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 5;
+}
+.story__badge {
+  position: absolute; bottom: -1rem; right: -0.5rem;
+  background: var(--color-base); color: var(--color-accent);
+  font-family: var(--font-display); font-style: italic; font-size: 1.1rem;
+  padding: 0.8rem 1.5rem; border-radius: var(--radius);
+  box-shadow: 0 14px 30px -12px rgba(52, 13, 27, 0.5);
+}
+.story__text h2 { margin-bottom: 1.5rem; }
+.story__text p { color: var(--color-text-soft); margin-bottom: 1.2rem; max-width: 46ch; }
+
+.story__facts {
+  display: flex; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2.5rem;
+  border-top: 1px solid var(--color-line); padding-top: 2rem;
+}
+.story__facts li { display: flex; flex-direction: column; }
+.story__facts strong {
+  font-family: var(--font-display); font-size: 2.2rem; color: var(--color-base);
+  font-weight: 600; line-height: 1;
+}
+.story__facts span { font-size: 0.85rem; color: var(--color-text-soft); margin-top: 0.4rem; }
+
+/* =================================================================
+   SPEISEKARTE
+   ================================================================= */
+.menu { background: var(--color-bg-soft); }
+.menu__grid {
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+.menu__cat-title {
+  font-size: 1.6rem; color: var(--color-base); margin-bottom: 1.8rem;
+  padding-bottom: 0.8rem; position: relative; font-style: italic;
+}
+.menu__cat-title::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 48px; height: 2px; background: var(--color-accent);
+}
+.menu__item { margin-bottom: 1.7rem; }
+.menu__item-head { display: flex; align-items: baseline; gap: 0.6rem; }
+.menu__name { font-weight: 500; color: var(--color-text); }
+.menu__name em { color: var(--color-accent-dk); font-size: 0.85rem; font-style: italic; }
+/* gepunktete Führungslinie zwischen Name und Preis */
+.menu__dots {
+  flex: 1; border-bottom: 1.5px dotted var(--color-line);
+  transform: translateY(-3px);
+}
+.menu__price {
+  font-family: var(--font-display); color: var(--color-base);
+  font-weight: 600; white-space: nowrap;
+}
+.menu__desc { font-size: 0.92rem; color: var(--color-text-soft); margin-top: 0.3rem; max-width: 42ch; }
+.menu__note {
+  max-width: var(--maxw); margin: 3.5rem auto 0; text-align: center;
+  font-size: 0.85rem; color: var(--color-text-soft); font-style: italic;
+}
+
+/* =================================================================
+   GALERIE
+   ================================================================= */
+.gallery { background: var(--color-bg); }
+.gallery__grid {
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 240px; gap: 1rem;
+}
+.gallery__item {
+  overflow: hidden; border-radius: var(--radius-lg); position: relative;
+}
+.gallery__item--tall { grid-row: span 2; }
+.gallery__item--wide { grid-column: span 2; }
+.gallery__item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.gallery__item:hover img { transform: scale(1.06); }
+/* sanfter Goldschimmer beim Hover */
+.gallery__item::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(52, 13, 27, 0.35));
+  opacity: 0; transition: opacity 0.5s var(--ease);
+}
+.gallery__item:hover::after { opacity: 1; }
+
+/* =================================================================
+   VISIT — Öffnungszeiten + Karte
+   ================================================================= */
+.visit { background: var(--color-base); color: var(--color-on-dark); }
+.visit__grid {
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+.visit__info .eyebrow { color: var(--color-accent); }
+.visit__info h2 { margin-bottom: 2rem; }
+.visit__hours { margin-bottom: 2.5rem; }
+.visit__hours li {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.85rem 0; border-bottom: 1px solid rgba(244, 236, 224, 0.14);
+}
+.visit__hours li span:first-child { color: rgba(244, 236, 224, 0.85); }
+.visit__hours li span:last-child { font-weight: 500; }
+.visit__closed { color: var(--color-accent) !important; font-style: italic; }
+.visit__contact { display: flex; flex-wrap: wrap; gap: 2.5rem; }
+.visit__contact p { color: rgba(244, 236, 224, 0.85); line-height: 1.9; }
+.visit__contact a { color: var(--color-accent); transition: color 0.3s var(--ease); }
+.visit__contact a:hover { color: var(--color-on-dark); }
+
+.visit__map {
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(244, 236, 224, 0.14);
+}
+.visit__map iframe { width: 100%; height: 420px; border: 0; filter: grayscale(0.2) contrast(1.05); }
+
+/* =================================================================
+   RESERVIERUNG / KONTAKT
+   ================================================================= */
+.reservation { background: var(--color-bg-soft); }
+.reservation__inner {
+  max-width: 980px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+.reservation__head h2 { margin-bottom: 1.5rem; }
+.reservation__lead { color: var(--color-text-soft); }
+.reservation__lead a { color: var(--color-base); font-weight: 500; border-bottom: 1px solid var(--color-accent); }
+
+/* Formular */
+.reservation__form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+  background: var(--color-bg); padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius-lg); border: 1px solid var(--color-line);
+}
+.field { display: flex; flex-direction: column; gap: 0.45rem; grid-column: 1 / -1; }
+.field--half { grid-column: span 1; }
+.field label {
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.02em; color: var(--color-text);
+}
+.field label span { color: var(--color-text-soft); font-weight: 400; }
+.field input, .field select, .field textarea {
+  font-family: var(--font-body); font-size: 0.98rem; color: var(--color-text);
+  background: var(--color-bg-soft); border: 1px solid var(--color-line);
+  border-radius: var(--radius); padding: 0.8rem 0.9rem;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.18);
+}
+.field textarea { resize: vertical; }
+.reservation__success {
+  grid-column: 1 / -1; margin-top: 0.5rem;
+  background: rgba(201, 162, 75, 0.16); border: 1px solid var(--color-accent);
+  color: var(--color-base); padding: 0.9rem 1rem; border-radius: var(--radius);
+  font-size: 0.92rem;
+}
+
+/* =================================================================
+   FOOTER
+   ================================================================= */
+.footer { background: var(--color-base-deep); color: var(--color-on-dark); padding: clamp(3rem, 6vw, 4.5rem) var(--pad-x) 2rem; }
+.footer__inner {
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 2.5rem; align-items: start;
+  padding-bottom: 2.5rem; border-bottom: 1px solid rgba(244, 236, 224, 0.12);
+}
+.footer__logo { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--color-accent); }
+.footer__brand p { color: rgba(244, 236, 224, 0.7); margin-top: 0.8rem; font-size: 0.92rem; line-height: 1.7; }
+.footer__nav { display: flex; flex-direction: column; gap: 0.8rem; }
+.footer__nav a { color: rgba(244, 236, 224, 0.8); font-size: 0.95rem; transition: color 0.3s var(--ease); }
+.footer__nav a:hover { color: var(--color-accent); }
+.footer__social { display: flex; gap: 0.8rem; }
+.footer__icon {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border: 1px solid rgba(244, 236, 224, 0.2); border-radius: 50%;
+  color: rgba(244, 236, 224, 0.8); transition: all 0.3s var(--ease);
+}
+.footer__icon svg { width: 19px; height: 19px; }
+.footer__icon:hover { background: var(--color-accent); color: var(--color-base-deep); border-color: var(--color-accent); transform: translateY(-2px); }
+
+.footer__bottom {
+  max-width: var(--maxw); margin: 1.8rem auto 0;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;
+  font-size: 0.82rem; color: rgba(244, 236, 224, 0.55);
+}
+.footer__credit a { color: var(--color-accent); border-bottom: 1px solid transparent; transition: border-color 0.3s var(--ease); }
+.footer__credit a:hover { border-color: var(--color-accent); }
+
+/* =================================================================
+   5) RESPONSIVE
+   ================================================================= */
+@media (max-width: 900px) {
+  /* zweispaltige Layouts werden einspaltig */
+  .story__grid, .visit__grid, .reservation__inner { grid-template-columns: 1fr; }
+  .menu__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .story__media { max-width: 460px; }
+  .story__media img { aspect-ratio: 4 / 3; }
+  .reservation__head { text-align: center; }
+  .reservation__head p { margin-left: auto; margin-right: auto; }
+}
+
+@media (max-width: 768px) {
+  /* Desktop-Links verstecken, Hamburger zeigen */
+  .nav__links { display: none; }
+  .nav__toggle { display: flex; }
+
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+  .gallery__item--wide { grid-column: span 2; }
+  .gallery__item--tall { grid-row: span 1; }
+
+  .footer__inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer__bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 560px) {
+  .hero__cta { flex-direction: column; }
+  .hero__cta .btn { width: 100%; }
+  .reservation__form { grid-template-columns: 1fr; }
+  .field--half { grid-column: 1 / -1; }
+  .story__facts { flex-wrap: wrap; }
+  .visit__contact { flex-direction: column; gap: 1.2rem; }
+}
+
+/* =================================================================
+   REDUCED MOTION — Animationen abschalten, wenn vom Nutzer gewünscht
+   ================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

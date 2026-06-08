@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       SEO / META  —  pro Kunde anpassen
+       Das ist das Verkaufsargument: "bei Google gefunden werden".
+       ============================================================ -->
+  <title>Restaurant Moselblick — Regionale Weinstube an der Mosel</title>
+  <meta name="description" content="Restaurant Moselblick: moderne Mosel-Weinstube in Trier. Saisonale, regionale Küche, ausgesuchte Weine und ein Platz mit Blick auf den Fluss. Jetzt Tisch reservieren." />
+  <meta name="author" content="timoromeo.services" />
+  <meta name="theme-color" content="#4a1426" />
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn-Vorschau) -->
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:title" content="Restaurant Moselblick — Regionale Weinstube an der Mosel" />
+  <meta property="og:description" content="Saisonale, regionale Küche und ausgesuchte Mosel-Weine. Jetzt Tisch reservieren." />
+  <meta property="og:locale" content="de_DE" />
+  <!-- BILD AUSTAUSCHEN: eigenes Foto, ideal 1200×630px -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&h=630&q=80" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Restaurant Moselblick — Regionale Weinstube an der Mosel" />
+  <meta name="twitter:description" content="Saisonale, regionale Küche und ausgesuchte Mosel-Weine. Jetzt Tisch reservieren." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&h=630&q=80" />
+
+  <!-- Favicon: Inline-SVG, lädt ohne extra Request -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234a1426'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='%23c9a24b' font-family='serif'>M</text></svg>" />
+
+  <!-- ============================================================
+       FONTS  —  Fraunces (Display-Serif) + Schibsted Grotesk (Body)
+       preconnect = schnellerer Verbindungsaufbau zu Google Fonts
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- ============================================================
+       STRUCTURED DATA (Schema.org)
+       Hilft Google, das als "Restaurant" zu verstehen → Rich Results.
+       Starkes Pitch-Argument: zeigt professionelles SEO.
+       ============================================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Restaurant Moselblick",
+    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+    "servesCuisine": "Regional, Deutsch, Mosel",
+    "priceRange": "€€",
+    "telephone": "+49 651 1234567",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Uferpromenade 12",
+      "addressLocality": "Trier",
+      "postalCode": "54290",
+      "addressCountry": "DE"
+    },
+    "openingHours": ["Tu-Fr 17:00-23:00", "Sa 12:00-23:00", "Su 12:00-21:00"]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Grain-/Noise-Textur: liegt als feiner Layer über allem -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Skip-Link für Screenreader / Tastatur-Navigation (Accessibility) -->
+  <a href="#hero" class="skip-link">Zum Inhalt springen</a>
+
+  <!-- ============================================================
+       NAVIGATION  —  sticky, mit Smooth-Scroll
+       ============================================================ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo">
+        Moselblick
+      </a>
+
+      <nav class="nav__links" aria-label="Hauptnavigation">
+        <a href="#story">Über uns</a>
+        <a href="#menu">Speisekarte</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#visit">Öffnungszeiten</a>
+        <a href="#reservation" class="nav__cta">Reservieren</a>
+      </nav>
+
+      <!-- Mobiles Menü-Icon (Hamburger) -->
+      <button class="nav__toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobiles Overlay-Menü -->
+    <nav class="nav__mobile" id="mobileMenu" aria-label="Mobile Navigation">
+      <a href="#story">Über uns</a>
+      <a href="#menu">Speisekarte</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#visit">Öffnungszeiten</a>
+      <a href="#reservation">Reservieren</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         1 · HERO
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <!-- BILD AUSTAUSCHEN: Vollbild-Foodbild (Unsplash, freie Lizenz) -->
+      <div class="hero__bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80')"></div>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal">Weinstube · Bistro · seit 1972</p>
+        <h1 class="hero__title">
+          <span class="reveal" style="--d:.05s">Restaurant</span>
+          <span class="reveal hero__title-accent" style="--d:.15s">Moselblick</span>
+        </h1>
+        <p class="hero__tagline reveal" style="--d:.3s">
+          Regionale Küche, ausgesuchte Weine und ein Platz mit Blick auf den Fluss.
+        </p>
+        <div class="hero__cta reveal" style="--d:.45s">
+          <a href="#reservation" class="btn btn--primary">Tisch reservieren</a>
+          <a href="#menu" class="btn btn--ghost">Speisekarte ansehen</a>
+        </div>
+      </div>
+
+      <a href="#story" class="hero__scroll reveal" style="--d:.6s" aria-label="Weiter scrollen">
+        <span>Entdecken</span>
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         2 · STORY / ÜBER UNS
+         ============================================================ -->
+    <section class="story section" id="story">
+      <div class="story__grid">
+        <div class="story__media reveal">
+          <!-- BILD AUSTAUSCHEN: Interieur / Atmosphäre -->
+          <img
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80"
+            alt="Gemütlicher Gastraum des Restaurant Moselblick mit warmem Licht"
+            loading="lazy" width="900" height="1100" />
+          <span class="story__badge">Mosel · Trier</span>
+        </div>
+
+        <div class="story__text">
+          <p class="eyebrow reveal">Unsere Geschichte</p>
+          <h2 class="reveal" style="--d:.1s">Wo die Mosel den Takt&nbsp;vorgibt</h2>
+          <p class="reveal" style="--d:.2s">
+            Seit über fünfzig Jahren kochen wir an der Uferpromenade mit dem,
+            was die Region hergibt: Wild aus den Wäldern rund um Trier, Fisch aus
+            der Mosel, Gemüse von Höfen, die wir beim Vornamen kennen.
+          </p>
+          <p class="reveal" style="--d:.3s">
+            Bei uns trifft die ehrliche Wirtshaus-Tradition auf eine moderne,
+            leichte Handschrift. Dazu ein Weinkeller, der sich liest wie eine
+            Reise von Leiwen bis Trittenheim — Riesling, wie er sein soll.
+          </p>
+
+          <ul class="story__facts reveal" style="--d:.4s">
+            <li><strong>50+</strong><span>Jahre Familientradition</span></li>
+            <li><strong>40</strong><span>Weine von der Mosel</span></li>
+            <li><strong>100%</strong><span>regionale Zutaten</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3 · SPEISEKARTE
+         ============================================================ -->
+    <section class="menu section" id="menu">
+      <div class="section__head">
+        <p class="eyebrow reveal">Speisekarte</p>
+        <h2 class="reveal" style="--d:.1s">Saisonal &amp; regional</h2>
+        <p class="section__lead reveal" style="--d:.2s">
+          Unsere Karte wechselt mit den Jahreszeiten. Eine Auswahl dessen,
+          was Sie diesen Sommer bei uns erwartet.
+        </p>
+      </div>
+
+      <div class="menu__grid">
+        <!-- Kategorie: Vorspeisen -->
+        <div class="menu__cat reveal">
+          <h3 class="menu__cat-title">Vorspeisen</h3>
+          <ul class="menu__list">
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Moselländer Winzersalat</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">12,50&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Blattsalate, karamellisierter Ziegenkäse, Walnuss, Traubendressing</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Geräucherte Moselforelle</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">14,00&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Hausgeräuchert, Meerrettich-Crème, Roggenbrot</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Flammkuchen Tradition</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">11,00&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Crème fraîche, Speck, Zwiebeln, Schnittlauch</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kategorie: Hauptgerichte -->
+        <div class="menu__cat reveal" style="--d:.1s">
+          <h3 class="menu__cat-title">Hauptgerichte</h3>
+          <ul class="menu__list">
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Geschmorte Rinderbacke</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">26,50&nbsp;€</span>
+              </div>
+              <p class="menu__desc">In Spätburgunder geschmort, Selleriepüree, Marktgemüse</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Moselfisch des Tages</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">24,00&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Gebraten, Rieslingschaum, Kartoffel-Lauch-Gratin</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Wildragout aus heimischer Jagd</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">25,00&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Handgemachte Spätzle, Rotkohl, Preiselbeeren</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Pfifferling-Risotto <em>(veg.)</em></span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">21,00&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Regionale Pfifferlinge, Bergkäse, Petersilienöl</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kategorie: Desserts -->
+        <div class="menu__cat reveal" style="--d:.2s">
+          <h3 class="menu__cat-title">Desserts</h3>
+          <ul class="menu__list">
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Rieslingcreme</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">9,50&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Mit pochierten Weintrauben und Mandelkrokant</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Warmer Schokoladenkuchen</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">10,00&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Flüssiger Kern, Sauerkirsche, Vanilleeis</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Käseauswahl der Region</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">13,00&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Drei Sorten, Feigensenf, Nussbrot</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kategorie: Getränke / Weine -->
+        <div class="menu__cat reveal" style="--d:.3s">
+          <h3 class="menu__cat-title">Weine &amp; Getränke</h3>
+          <ul class="menu__list">
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Riesling Kabinett, trocken</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">7,50&nbsp;€</span>
+              </div>
+              <p class="menu__desc">0,2&nbsp;l · Weingut Trittenheim, Mosel</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Spätburgunder, Barrique</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">8,50&nbsp;€</span>
+              </div>
+              <p class="menu__desc">0,2&nbsp;l · Weingut Leiwen, Mosel</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Moselland-Winzersekt</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">6,50&nbsp;€</span>
+              </div>
+              <p class="menu__desc">0,1&nbsp;l · brut, klassische Flaschengärung</p>
+            </li>
+            <li class="menu__item">
+              <div class="menu__item-head">
+                <span class="menu__name">Hausgemachte Limonade</span>
+                <span class="menu__dots" aria-hidden="true"></span>
+                <span class="menu__price">4,50&nbsp;€</span>
+              </div>
+              <p class="menu__desc">Holunder oder Zitrone-Minze · 0,33&nbsp;l</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="menu__note reveal">
+        Allergene &amp; Zusatzstoffe weisen wir Ihnen gerne im Service aus.
+      </p>
+    </section>
+
+    <!-- ============================================================
+         4 · GALERIE
+         ============================================================ -->
+    <section class="gallery section" id="gallery">
+      <div class="section__head">
+        <p class="eyebrow reveal">Galerie</p>
+        <h2 class="reveal" style="--d:.1s">Einblicke</h2>
+      </div>
+
+      <!-- BILDER AUSTAUSCHEN: eigene Fotos von Essen, Interieur, Team -->
+      <div class="gallery__grid">
+        <figure class="gallery__item gallery__item--tall reveal">
+          <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80" alt="Liebevoll angerichteter Hauptgang" loading="lazy" width="800" height="1000" />
+        </figure>
+        <figure class="gallery__item reveal" style="--d:.08s">
+          <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=800&q=80" alt="Gedeckter Tisch mit Weingläsern" loading="lazy" width="800" height="600" />
+        </figure>
+        <figure class="gallery__item reveal" style="--d:.16s">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80" alt="Glas Rotwein vor warmem Hintergrund" loading="lazy" width="800" height="600" />
+        </figure>
+        <figure class="gallery__item reveal" style="--d:.24s">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Detail eines Desserttellers" loading="lazy" width="800" height="600" />
+        </figure>
+        <figure class="gallery__item gallery__item--wide reveal" style="--d:.32s">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80" alt="Atmosphäre im Gastraum am Abend" loading="lazy" width="1200" height="700" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5 · ÖFFNUNGSZEITEN + STANDORT
+         ============================================================ -->
+    <section class="visit section" id="visit">
+      <div class="visit__grid">
+        <div class="visit__info reveal">
+          <p class="eyebrow">Besuch</p>
+          <h2>Öffnungszeiten<br />&amp; Anfahrt</h2>
+
+          <ul class="visit__hours">
+            <li><span>Montag</span><span class="visit__closed">Ruhetag</span></li>
+            <li><span>Dienstag – Freitag</span><span>17:00 – 23:00</span></li>
+            <li><span>Samstag</span><span>12:00 – 23:00</span></li>
+            <li><span>Sonntag</span><span>12:00 – 21:00</span></li>
+          </ul>
+
+          <div class="visit__contact">
+            <p>
+              <strong>Restaurant Moselblick</strong><br />
+              Uferpromenade 12<br />
+              54290 Trier
+            </p>
+            <p>
+              <a href="tel:+496511234567">+49 651 1234567</a><br />
+              <a href="mailto:hallo@moselblick-trier.de">hallo@moselblick-trier.de</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Platzhalter-Karte: OpenStreetMap-Embed (kein API-Key nötig).
+             Für Kunden ggf. Google-Maps-Embed mit echter Adresse einsetzen. -->
+        <div class="visit__map reveal" style="--d:.15s">
+          <iframe
+            title="Standort Restaurant Moselblick auf der Karte"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=6.62%2C49.74%2C6.66%2C49.76&layer=mapnik&marker=49.7499%2C6.6371"
+            loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6 · RESERVIERUNG / KONTAKT
+         ============================================================ -->
+    <section class="reservation section" id="reservation">
+      <div class="reservation__inner">
+        <div class="reservation__head reveal">
+          <p class="eyebrow">Reservierung</p>
+          <h2>Reservieren Sie<br />Ihren Tisch</h2>
+          <p class="reservation__lead">
+            Für Gruppen ab 8 Personen oder besondere Anlässe rufen Sie uns
+            gerne direkt an: <a href="tel:+496511234567">+49 651 1234567</a>.
+          </p>
+        </div>
+
+        <!-- Nur Frontend: keine echte Datenverarbeitung.
+             Für den Live-Betrieb an Formspree, Supabase o. Ä. anbinden. -->
+        <form class="reservation__form reveal" style="--d:.15s" id="resForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required placeholder="Ihr Name" />
+          </div>
+
+          <div class="field field--half">
+            <label for="date">Datum</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <div class="field field--half">
+            <label for="time">Uhrzeit</label>
+            <input type="time" id="time" name="time" required />
+          </div>
+
+          <div class="field field--half">
+            <label for="guests">Personen</label>
+            <select id="guests" name="guests" required>
+              <option value="2">2 Personen</option>
+              <option value="3">3 Personen</option>
+              <option value="4">4 Personen</option>
+              <option value="5">5 Personen</option>
+              <option value="6">6 Personen</option>
+              <option value="7">7 Personen</option>
+            </select>
+          </div>
+          <div class="field field--half">
+            <label for="phone">Telefon</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+49 …" />
+          </div>
+
+          <div class="field">
+            <label for="message">Anmerkung <span>(optional)</span></label>
+            <textarea id="message" name="message" rows="3" placeholder="Allergien, Kinderstuhl, Anlass …"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Anfrage senden</button>
+
+          <!-- Erfolgsmeldung erscheint nach Absenden (per JS) -->
+          <p class="reservation__success" id="resSuccess" role="status" hidden>
+            Vielen Dank! Ihre Anfrage ist eingegangen — wir melden uns kurzfristig zur Bestätigung.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       7 · FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">Moselblick</span>
+        <p>Regionale Weinstube an der Mosel.<br />Uferpromenade 12 · 54290 Trier</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer-Navigation">
+        <a href="#story">Über uns</a>
+        <a href="#menu">Speisekarte</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#reservation">Reservieren</a>
+      </nav>
+
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram" class="footer__icon">
+          <!-- Inline-SVG Instagram (Lucide-Stil) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="footer__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="mailto:hallo@moselblick-trier.de" aria-label="E-Mail" class="footer__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 Restaurant Moselblick. Alle Rechte vorbehalten.</p>
+      <!-- DEZENTER CREDIT — verlinkt auf dein Business -->
+      <p class="footer__credit">
+        Website by <a href="https://timoromeo.services" target="_blank" rel="noopener">timoromeo.services</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

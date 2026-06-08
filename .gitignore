@@ -1,0 +1,13 @@
+# Vercel
+.vercel
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+node_modules/
