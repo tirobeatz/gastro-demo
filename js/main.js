@@ -57,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeMenu = () => {
     toggle.classList.remove("is-open");
     mobileMenu.classList.remove("is-open");
+    nav.classList.remove("is-menu-open");       // Nav-Balken wieder normal
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Menü öffnen");
     document.body.style.overflow = "";          // Scroll wieder freigeben
@@ -65,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
   toggle.addEventListener("click", () => {
     const isOpen = mobileMenu.classList.toggle("is-open");
     toggle.classList.toggle("is-open", isOpen);
+    nav.classList.toggle("is-menu-open", isOpen);   // Nav-Balken ausblenden, solange offen
     toggle.setAttribute("aria-expanded", String(isOpen));
     toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
     // Hintergrund-Scroll sperren, solange das Overlay offen ist

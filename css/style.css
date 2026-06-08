@@ -203,6 +203,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
 .nav__toggle {
   display: none; flex-direction: column; gap: 5px;
   background: none; border: none; cursor: pointer; padding: 6px;
+  position: relative; z-index: 1001;   /* immer ÜBER dem Overlay (999), sonst ist das X verdeckt */
 }
 .nav__toggle span {
   width: 26px; height: 2px; background: var(--color-on-dark);
@@ -227,6 +228,14 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
   font-family: var(--font-display); font-size: 2rem; color: var(--color-on-dark);
 }
 .nav__mobile a:hover { color: var(--color-accent); }
+
+/* Solange das mobile Menü offen ist (.is-menu-open per JS):
+   Nav-Balken/Schatten aus, damit kein durchsichtiger Streifen über dem
+   Overlay liegt; Logo & Hamburger-X hell, damit sie auf dem dunklen Grund
+   immer sichtbar bleiben — unabhängig davon, ob gescrollt wurde. */
+.nav.is-menu-open { background: transparent; box-shadow: none; backdrop-filter: none; }
+.nav.is-menu-open .nav__logo { color: var(--color-on-dark); }
+.nav.is-menu-open .nav__toggle span { background: var(--color-on-dark); }
 
 /* =================================================================
    HERO
